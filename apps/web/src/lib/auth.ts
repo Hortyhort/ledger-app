@@ -6,9 +6,8 @@ import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import EmailProvider from "next-auth/providers/email";
 import GoogleProvider from "next-auth/providers/google";
-import { and, eq, isNull } from "drizzle-orm";
 
-import { db } from "@ledger/db";
+import { db, and, eq, isNull } from "@ledger/db";
 import { apiKeys, users } from "@ledger/db/schema";
 
 const googleClientId = process.env.GOOGLE_CLIENT_ID;

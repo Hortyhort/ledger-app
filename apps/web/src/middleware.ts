@@ -7,5 +7,11 @@ export default withAuth({
 });
 
 export const config = {
-  matcher: ["/((inbox|search|ask|settings|projects)(.*))"]
+  matcher: [
+    "/inbox/:path*",
+    "/search/:path*",
+    "/ask/:path*",
+    "/settings/:path*",
+    "/projects/:path*"
+  ]
 };

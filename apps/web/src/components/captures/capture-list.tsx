@@ -268,7 +268,7 @@ export function CaptureList({
     }
   }, [buildQueryString, isLoadingMore, nextCursor, toast]);
 
-  const emptyState = useMemo(() => {
+  const emptyStateNode = useMemo(() => {
     if (isLoading || errorMessage) {
       return null;
     }
@@ -337,7 +337,7 @@ export function CaptureList({
           {errorMessage}
         </div>
       ) : null}
-      {emptyState}
+      {emptyStateNode}
 
       <div className="grid gap-4">
         {items.map((capture, index) => (

@@ -28,7 +28,7 @@ const typeOptions: Array<{ value: CaptureType; label: string }> = [
   { value: "quote", label: "Quote" }
 ];
 
-export default function SearchPage() {
+export function SearchPageClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -182,10 +182,7 @@ export default function SearchPage() {
             </SelectContent>
           </Select>
 
-          <Select
-            value={type ?? ALL_TYPES_VALUE}
-            onValueChange={handleTypeChange}
-          >
+          <Select value={type ?? ALL_TYPES_VALUE} onValueChange={handleTypeChange}>
             <SelectTrigger className="h-9 min-w-[160px]">
               <SelectValue />
             </SelectTrigger>

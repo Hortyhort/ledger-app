@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useToast } from "@/components/ui/use-toast";
+import { useToast } from "@/hooks/use-toast";
 import { apiFetch } from "@/lib/api-client";
 
 type ApiKeyResponse = {
@@ -114,7 +114,7 @@ export default function SettingsPage() {
               </Button>
             </div>
             <p className="mt-2 text-xs text-muted">
-              You won't be able to view this again.
+              You won&apos;t be able to view this again.
             </p>
           </div>
         ) : (

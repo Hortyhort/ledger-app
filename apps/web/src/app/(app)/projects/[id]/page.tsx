@@ -1,6 +1,4 @@
-import { and, eq } from "drizzle-orm";
-
-import { db } from "@ledger/db";
+import { db, and, eq } from "@ledger/db";
 import { projects } from "@ledger/db/schema";
 import { ProjectSchema } from "@ledger/shared";
 

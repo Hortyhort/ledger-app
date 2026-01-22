@@ -1,9 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { and, eq } from "drizzle-orm";
 
-import { db } from "@ledger/db";
-import { captures } from "@ledger/db/schema";
+import { db, and, eq } from "@ledger/db";
+import { captures, projects } from "@ledger/db/schema";
 import { CaptureSchema } from "@ledger/shared";
 
 import { AuthRequiredError, getAuthContext } from "@/lib/auth";
@@ -83,6 +82,23 @@ export async function PATCH(
     const captureId = CaptureSchema.shape.id.safeParse(params.id);
     if (!captureId.success) {
       return jsonError("Invalid capture id", 400);
+    }
+
+    if (parsedBody.data.projectId) {
+      const [project] = await db
+        .select({ id: projects.id })
+        .from(projects)
+        .where(
+          and(
+            eq(projects.id, parsedBody.data.projectId),
+            eq(projects.userId, userId)
+          )
+        )
+        .limit(1);
+
+      if (!project) {
+        return jsonError("Project not found", 404);
+      }
     }
 
     const updateValues: Partial<CaptureRow> & { updatedAt: Date } = {

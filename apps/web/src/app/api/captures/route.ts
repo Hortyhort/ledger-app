@@ -1,9 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { and, desc, eq, ilike, lt, or } from "drizzle-orm";
 
-import { db } from "@ledger/db";
-import { captures } from "@ledger/db/schema";
+import { db, and, desc, eq, ilike, lt, or } from "@ledger/db";
+import { captures, projects } from "@ledger/db/schema";
 import { CaptureSchema, CaptureTypeSchema } from "@ledger/shared";
 
 import { AuthRequiredError, getAuthContext } from "@/lib/auth";
@@ -85,6 +84,18 @@ export async function POST(request: Request) {
 
     const { type, projectId, title, url, contentText } = parsed.data;
 
+    if (projectId) {
+      const [project] = await db
+        .select({ id: projects.id })
+        .from(projects)
+        .where(and(eq(projects.id, projectId), eq(projects.userId, userId)))
+        .limit(1);
+
+      if (!project) {
+        return jsonError("Project not found", 404);
+      }
+    }
+
     const trimmedContent = contentText.trim();
     const urlValue = url ?? undefined;
 
@@ -157,25 +168,24 @@ export async function GET(request: Request) {
     }
 
     if (q) {
-      conditions.push(
-        or(
-          ilike(captures.title, `%${q}%`),
-          ilike(captures.contentText, `%${q}%`)
-        )
+      const searchCondition = or(
+        ilike(captures.title, `%${q}%`),
+        ilike(captures.contentText, `%${q}%`)
       );
+      if (searchCondition) {
+        conditions.push(searchCondition);
+      }
     }
 
     if (cursor) {
       const cursorDate = new Date(cursor.createdAt);
-      conditions.push(
-        or(
-          lt(captures.createdAt, cursorDate),
-          and(
-            eq(captures.createdAt, cursorDate),
-            lt(captures.id, cursor.id)
-          )
-        )
+      const cursorCondition = or(
+        lt(captures.createdAt, cursorDate),
+        and(eq(captures.createdAt, cursorDate), lt(captures.id, cursor.id))
       );
+      if (cursorCondition) {
+        conditions.push(cursorCondition);
+      }
     }
 
     const rows = await db
