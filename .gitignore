@@ -1,0 +1,18 @@
+# Node / pnpm
+node_modules
+.pnpm-store
+
+# Env files
+.env
+.env.*
+apps/web/.env.local
+
+# Build output
+.next
+dist
+
+# OS
+.DS_Store
+
+# Chrome extension artifacts (optional later)
+apps/extension/.DS_Store

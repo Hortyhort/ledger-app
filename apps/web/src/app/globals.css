@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui;
+  color: #2a2621;
+  background:
+    radial-gradient(1200px 600px at 8% -10%, rgba(241, 232, 215, 0.9), transparent 60%),
+    radial-gradient(900px 500px at 95% 0%, rgba(214, 230, 221, 0.85), transparent 55%),
+    linear-gradient(180deg, #fdfaf3 0%, #f5f1e8 45%, #fdfcf9 100%);
+}
+
+main {
+  display: block;
+}

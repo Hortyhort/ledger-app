@@ -1,0 +1,11 @@
+{
+  "name": "ledger",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@8.15.0",
+  "scripts": {
+    "dev": "pnpm --filter @ledger/web dev",
+    "db:migrate": "pnpm --filter @ledger/db db:migrate",
+    "db:studio": "pnpm --filter @ledger/db db:studio"
+  }
+}

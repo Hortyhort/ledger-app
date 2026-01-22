@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="options.css" />
+    <title>Ledger Extension Settings</title>
+  </head>
+  <body>
+    <main class="page">
+      <div class="header">
+        <h1>Ledger Extension</h1>
+        <p>Configure where captures are sent.</p>
+      </div>
+
+      <div class="field">
+        <label for="baseUrl">API Base URL</label>
+        <input id="baseUrl" type="url" placeholder="http://localhost:3000" />
+      </div>
+
+      <div class="field">
+        <label for="token">Bearer Token</label>
+        <input id="token" type="password" placeholder="Paste your token" />
+      </div>
+
+      <div class="actions">
+        <button id="save" class="button primary" type="button">Save</button>
+        <button id="test" class="button" type="button">Test connection</button>
+        <span id="status" class="status"></span>
+      </div>
+    </main>
+
+    <script src="storage.js"></script>
+    <script src="api.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
